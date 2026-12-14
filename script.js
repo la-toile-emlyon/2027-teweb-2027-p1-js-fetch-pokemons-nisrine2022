@@ -33,14 +33,45 @@ Promise.all(requetes).then((resultats) => {
 //  À TOI DE JOUER (suis les étapes du README)
 // =====================================================
 
+
+function activerFavoris() {
+    const boutons = document.querySelectorAll(".favorite-btn");
+    
+        boutons.forEach((bouton) => {
+        bouton.addEventListener("click", () => {
+            bouton.classList.toggle("is-favorite");
+        });
+    });
+}
+
+// const btnTriId = document.getElementById("tri-id");
+// const btnTriNom = document.getElementById("tri-nom");
+// const btnTriAttaque = document.getElementById("tri-attaque");
+
+// btnTriId.addEventListener("click", () => {
+//     pokemons.sort((a, b) => a.id - b.id);
+//     afficherPokemons(pokemons);
+// });
+
+// btnTriNom.addEventListener("click", () => {
+//     pokemons.sort((a, b) => a.name.localeCompare(b.name));
+//     afficherPokemons(pokemons);
+// });
+
+// btnTriAttaque.addEventListener("click", () => {
+//     pokemons.sort((a, b) => b.attack - a.attack);
+//     afficherPokemons(pokemons);
+// });
+
 // Sélectionner le conteneur qui va accueillir la liste des pokémons
 // (stocke-le dans une variable nommée pokedex : c'est le nom utilisé dans le README)
 
+const pokedex = document.getElementById("pokedex");
 
 // Cette fonction est appelée automatiquement quand les Pokémon sont chargés.
 function afficherPokemons(pokemons) {
   // ÉTAPE 5 (tri) : on vide le conteneur pour éviter les doublons quand on trie
-
+  pokedex.innerHTML = "";
   // ÉTAPE 1 : regarde dans la console (F12) ce que contient "pokemons"
   console.log(pokemons);
 
@@ -51,6 +82,26 @@ function afficherPokemons(pokemons) {
 
   // ÉTAPE 3 : remplace cette carte unique par une boucle forEach
   // pour afficher une carte par Pokémon
+
+    
+    pokemons.forEach((pokemon) => {
+        const carte = `
+            <li class="card">
+                <button class="favorite-btn">★</button>
+                <a href="pokemon.html?id=${pokemon.id}">
+                    <p>${pokemon.id}</p>
+                    <img class="card-image" src="${pokemon.image}" alt="${pokemon.name}">
+                    <h2 class="card-title">${pokemon.name}</h2>
+                    <p>Type : ${pokemon.types}</p>
+                    <p>Attaque : ${pokemon.attack}</p>
+                    <p>Capacité : ${pokemon.ability}</p>
+                </a>
+            </li>
+        `;
+        pokedex.insertAdjacentHTML("beforeend", carte);
+    });
+
+    activerFavoris();
 
   // ÉTAPE 6 : dans la carte, ajoute un lien <a href="pokemon.html?id=${pokemon.id}">
   // vers la page du Pokémon (voir le README), puis écris pokemon.js
@@ -66,6 +117,13 @@ function activerFavoris() {
   // ( -> si getElementByClassname il faut convertir en tableau avec Array.from())
   // 2. Pour chaque bouton, ajoute un addEventListener('click', ...)
   // 3. Dans la fonction, bascule la classe "is-favorite" avec classList.toggle(...)
+const boutons = document.querySelectorAll(".favorite-btn");
+
+boutons.forEach((bouton) => {
+    bouton.addEventListener("click", () => {
+        bouton.classList.toggle("is-favorite");
+    });
+});
 
 
 }
@@ -77,6 +135,24 @@ function activerFavoris() {
 //   - nom     : (a, b) => a.name.localeCompare(b.name)
 //   - attaque : (a, b) => b.attack - a.attack   (les plus forts en premier)
 //   - id      : à toi de trouver ! (c'est un nombre, comme l'attaque, mais dans l'ordre croissant)
+const btnTriId = document.getElementById("tri-id");
+const btnTriNom = document.getElementById("tri-nom");
+const btnTriAttaque = document.getElementById("tri-attaque");
+
+btnTriId.addEventListener("click", () => {
+    pokemons.sort((a, b) => a.id - b.id);
+    afficherPokemons(pokemons);
+});
+ 
+btnTriNom.addEventListener("click", () => {
+    pokemons.sort((a, b) => a.name.localeCompare(b.name));
+    afficherPokemons(pokemons);
+});
+
+btnTriAttaque.addEventListener("click", () => {
+    pokemons.sort((a, b) => b.attack - a.attack);
+    afficherPokemons(pokemons);
+});
 
 
 
@@ -84,5 +160,6 @@ function activerFavoris() {
 
 
 
+ 
 // BONUS
 // Voir les favoris 
